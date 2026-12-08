@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f1">
+    <title>File Organizer — OpenWorker</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="File Organizer home">
+          <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>tidy<span class="brand-dot">.</span></span>
+        </a>
+        <div class="local-badge"><span class="status-dot"></span><span id="connection-status">Connecting to local agent</span></div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR FILES, IN THEIR PLACE</p>
+        <h1>A little less<br><span>looking for things.</span></h1>
+        <p class="intro-copy">Choose a folder and let your local agent sort it out. Files are flattened first, then thoughtfully grouped into folders.</p>
+      </section>
+
+      <section class="organize-card" aria-labelledby="folder-heading">
+        <div class="card-heading">
+          <div class="folder-symbol" aria-hidden="true">↗</div>
+          <div>
+            <h2 id="folder-heading">Choose a folder</h2>
+            <p>Use a path relative to this app, or an absolute path.</p>
+          </div>
+        </div>
+        <form id="organize-form">
+          <label class="sr-only" for="directory">Directory path</label>
+          <div class="input-row">
+            <span class="input-prefix" aria-hidden="true">⌘</span>
+            <input id="directory" name="directory" value="Downloads/" autocomplete="off" spellcheck="false" required>
+            <button id="organize-button" type="submit"><span>Organize</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div class="card-foot"><span>●</span> Local file operations <span class="foot-separator">·</span> No overwrites</div>
+      </section>
+
+      <section class="preferences-card" aria-labelledby="preferences-heading">
+        <div class="preferences-title-row">
+          <div class="preferences-mark" aria-hidden="true">↻</div>
+          <div><h2 id="preferences-heading">Saved preferences</h2><p>Choices the agent will remember for future runs.</p></div>
+        </div>
+        <p id="preferences-empty" class="preferences-empty">No organizing preferences saved yet.</p>
+        <ol id="preferences-list" class="preferences-list"></ol>
+      </section>
+
+      <section class="activity-section" aria-labelledby="activity-heading">
+        <div class="activity-head">
+          <div>
+            <p class="eyebrow">LIVE ACTIVITY</p>
+            <h2 id="activity-heading">What’s happening</h2>
+          </div>
+          <span id="run-state" class="run-state">READY</span>
+        </div>
+        <div id="status-message" class="status-message" role="status">Your agent’s tool calls will appear here as it works.</div>
+        <ol id="tool-list" class="tool-list" aria-live="polite" aria-label="Agent tool calls"></ol>
+        <div id="result-card" class="result-card hidden">
+          <div class="result-check" aria-hidden="true">✓</div>
+          <div><h3 id="result-title">All sorted</h3><p id="result-text"></p></div>
+        </div>
+      </section>
+      <footer><span>OPENWORKER</span><span>Tools scoped to the selected folder.</span></footer>
+    </main>
+  </body>
+</html>
